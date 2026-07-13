@@ -1,0 +1,149 @@
+﻿:root {
+            --background: #f8fafc;
+            --foreground: #0f172a;
+            --muted: #64748b;
+            --card: #ffffff;
+            --border: #d8dee6;
+            --primary: #4c1d6f;
+            --accent: #f0b429;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--foreground);
+            font-family: Inter, Arial, sans-serif;
+        }
+        .topbar {
+            height: 70px;
+            padding: 0 28px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #111827;
+            display: grid;
+            place-items: center;
+        }
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 28px 52px;
+        }
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 28px;
+        }
+        .subtle {
+            margin: 0;
+            color: var(--muted);
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .button {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--card);
+            color: var(--foreground);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .button.primary {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(320px, .8fr);
+            gap: 18px;
+        }
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+        }
+        .card-head {
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 800;
+        }
+        .card-body {
+            padding: 22px;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .field-label {
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .field-value {
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        .text-block {
+            min-height: 92px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f8fafc;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        .status {
+            width: fit-content;
+            padding: 6px 10px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+        }
+        .status.approved { background: #dcfce7; color: #15803d; }
+        .status.pending { background: #f1f5f9; color: #475569; }
+        .status.revision { background: #ffedd5; color: #c2410c; }
+        .stack {
+            display: grid;
+            gap: 18px;
+        }
+        @media (max-width: 820px) {
+            .heading, .topbar { flex-direction: column; align-items: flex-start; height: auto; }
+            .topbar { padding-top: 18px; padding-bottom: 18px; }
+            .grid, .detail-grid { grid-template-columns: 1fr; }
+        }
+
