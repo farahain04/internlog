@@ -251,9 +251,6 @@ class PagesController extends AppController
                 }
             }
         }
-        if ($defaultCompanyId === null && !empty($companies)) {
-            $defaultCompanyId = (int)array_key_first($companies);
-        }
 
         $totalHours = array_reduce($dailyLogs, function (float $carry, $dailyLog): float {
             return $carry + (float)$dailyLog->hours_worked;
@@ -1045,8 +1042,9 @@ class PagesController extends AppController
 
             $removeProfilePicture = (string)$this->request->getData('remove_profile_picture') === '1';
             $profileData = [
-                'name' => trim((string)$this->request->getData('name')),
+                'name' => mb_strtoupper(trim((string)$this->request->getData('name')), 'UTF-8'),
                 'department_name' => trim((string)$this->request->getData('department_name')),
+                'modified_at' => \Cake\I18n\FrozenTime::now(),
                 'profile_picture_zoom' => $this->clampFloat($this->request->getData('profile_picture_zoom'), 1.0, 2.5, 1.0),
                 'profile_picture_x' => $this->clampInt($this->request->getData('profile_picture_x'), 0, 100, 50),
                 'profile_picture_y' => $this->clampInt($this->request->getData('profile_picture_y'), 0, 100, 35),

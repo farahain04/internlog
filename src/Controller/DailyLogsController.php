@@ -79,12 +79,12 @@ class DailyLogsController extends AppController
             return $companyId;
         }
 
-        $firstCompany = $this->DailyLogs->Companies->find()
+        $unassignedCompany = $this->DailyLogs->Companies->find()
             ->select(['id'])
-            ->order(['company_name' => 'ASC'])
+            ->where(['company_name' => 'Unassigned Company'])
             ->first();
-        if ($firstCompany) {
-            return (int)$firstCompany->id;
+        if ($unassignedCompany) {
+            return (int)$unassignedCompany->id;
         }
 
         $now = \Cake\I18n\FrozenTime::now();

@@ -142,7 +142,6 @@ $this->disableAutoLayout();
 
         <footer class="footer">
             <div class="footer-inner">
-                <strong>InternLog</strong>
                 <span>&copy; 2026 Universiti Teknologi MARA. All rights reserved.</span>
             </div>
         </footer>

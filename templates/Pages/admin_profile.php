@@ -152,20 +152,20 @@ $navItems = [
                                 </div>
                             </div>
                         </section>
-                    <?php else: ?>
+                    <?php endif; ?>
+
                         <section class="card">
                             <div class="card-head">
                                 <h2 class="card-title"><i class="fa-regular fa-building"></i> Department</h2>
-                                <p class="card-subtitle">Your faculty or department at UiTM.</p>
+                                <p class="card-subtitle"><?= $isSupervisor ? 'Your company department or faculty information.' : 'Your faculty or department at UiTM.' ?></p>
                             </div>
                             <div class="card-body">
                                 <div class="field">
                                     <label for="department">Department / Faculty</label>
-                                    <input id="department" name="department_name" value="<?= h($user->department_name ?? '') ?>" placeholder="e.g. Faculty of Computer and Mathematical Sciences">
+                                    <input id="department" name="department_name" value="<?= h($user->department_name ?? '') ?>" placeholder="<?= $isSupervisor ? 'e.g. Human Resource Department' : 'e.g. Faculty of Computer and Mathematical Sciences' ?>">
                                 </div>
                             </div>
                         </section>
-                    <?php endif; ?>
 
                     <?= $this->Form->button(__('Save Changes'), ['class' => 'submit-button']) ?>
                     <div class="photo-modal" data-photo-modal aria-hidden="true">
